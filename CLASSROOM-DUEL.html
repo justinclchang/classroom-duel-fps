@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#080b10" />
+<meta property="og:title" content="CLASSROOM DUEL — 1V1 FPS" />
+<meta property="og:description" content="Two players. One screen. Local split-screen first-person arena combat." />
+<title>CLASSROOM DUEL — 1V1 FPS</title>
+<style>
+:root{color-scheme:dark;--bg:#080b10;--panel:rgba(9,14,22,.88);--line:rgba(180,205,230,.2);--cyan:#65e8ff;--orange:#ffb36a;--muted:#91a0b3;--white:#f2f7fc}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;touch-action:none;user-select:none}body{position:fixed;inset:0}#game{touch-action:none;position:absolute;inset:0;overflow:hidden;background:#101923}#view{touch-action:none;position:absolute;inset:0;width:100%;height:100%;display:block}#divider{position:absolute;left:50%;top:0;bottom:0;width:2px;background:linear-gradient(transparent,rgba(210,230,245,.75),transparent);z-index:3;box-shadow:0 0 12px #8bdfff55}
+.hud{position:absolute;top:max(9px,env(safe-area-inset-top));width:calc(50% - 16px);z-index:5;pointer-events:none}.hud.left{left:10px}.hud.right{right:10px;text-align:right}.playerline{display:flex;align-items:center;gap:8px;margin-bottom:5px}.right .playerline{justify-content:flex-end}.tag{font-size:10px;letter-spacing:.18em;font-weight:900;color:var(--cyan)}.right .tag{color:var(--orange)}.health{height:8px;background:#111923;border:1px solid #ffffff30;border-radius:99px;overflow:hidden;flex:1;max-width:230px}.health>i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#32b9ce,#8df1ff);transition:width .15s}.right .health>i{margin-left:auto;background:linear-gradient(90deg,#e98a45,#ffd08a)}.stats{font-size:11px;color:#e4edf6;text-shadow:0 1px 4px #000;display:flex;gap:10px}.right .stats{justify-content:flex-end}.stats b{font-variant-numeric:tabular-nums}.center-top{position:absolute;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:6;text-align:center;pointer-events:none}.brand{font-size:10px;letter-spacing:.28em;font-weight:900;color:#d9e8f5}.timer{font-size:clamp(17px,3vw,24px);font-weight:900;letter-spacing:.08em;font-variant-numeric:tabular-nums;text-shadow:0 2px 8px #000}.sub{font-size:8px;letter-spacing:.2em;color:#8c9bab}
+.joy{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));width:clamp(88px,17vw,132px);height:clamp(88px,17vw,132px);border:1px solid #d6edff55;border-radius:50%;background:radial-gradient(circle,#c7eaff16 0 28%,#c7eaff08 29% 100%);z-index:8;touch-action:none}.joy.left{left:clamp(12px,3vw,30px)}.joy.right{left:calc(50% + clamp(12px,3vw,30px))}.joy:before{content:"";position:absolute;inset:28%;border:1px dashed #d6edff38;border-radius:50%}.knob{position:absolute;left:50%;top:50%;width:38%;height:38%;transform:translate(-50%,-50%);border-radius:50%;background:linear-gradient(145deg,#dff8ff88,#8ac8e944);border:1px solid #e7f8ff9c;box-shadow:0 3px 16px #0008}.right .knob{background:linear-gradient(145deg,#ffe9d388,#ffad6544);border-color:#ffe3c59c}
+.aimhint{position:absolute;bottom:14px;z-index:4;font-size:8px;letter-spacing:.12em;color:#d6e5f2a0;pointer-events:none}.aimhint.left{left:calc(50% - 9px);transform:translateX(-100%)}.aimhint.right{right:10px}.crosshair{position:absolute;left:25%;top:50%;width:16px;height:16px;transform:translate(-50%,-50%);z-index:4;pointer-events:none;opacity:.8}.crosshair:before,.crosshair:after{content:"";position:absolute;background:#eaf8ff}.crosshair:before{width:14px;height:1px;left:1px;top:7px}.crosshair:after{height:14px;width:1px;top:1px;left:7px}.crosshair.r{left:75%}
+#start,#end{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(ellipse at center,#152638e8,#05080df2);padding:20px}#end{display:none}.modal{width:min(460px,92vw);padding:clamp(20px,4vw,34px);border:1px solid #b8d8ef35;border-radius:18px;background:linear-gradient(145deg,#152333f2,#09111bf5);box-shadow:0 22px 90px #000a;text-align:center}.eyebrow{font-size:9px;letter-spacing:.32em;color:#83dff2;font-weight:900}.modal h1{font-size:clamp(27px,6vw,46px);line-height:.98;letter-spacing:-.04em;margin:12px 0}.modal p{font-size:12px;color:#aab9c8;line-height:1.7}.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0;text-align:left}.control{padding:10px;border:1px solid #d6e9f51b;border-radius:10px;background:#ffffff06;font-size:10px;color:#c9d7e5}.control b{display:block;font-size:11px;color:#f2f8ff;margin-bottom:4px}.primary{border:0;border-radius:999px;background:#d8f5ff;color:#07111b;padding:13px 28px;font-weight:950;letter-spacing:.14em;font-size:12px;min-width:190px}.note{font-size:9px!important;color:#7f90a3!important;margin-top:12px!important}.endscore{font-size:28px;font-weight:900;margin:14px 0}.hidden{display:none!important}
+@media(orientation:portrait){#start .modal{max-height:92dvh;overflow:auto}.brand{font-size:8px}.sub{display:none}.hud{top:8px}.joy{width:86px;height:86px;bottom:12px}.stats{font-size:9px;gap:6px}.tag{font-size:8px}}
+</style>
+</head>
+<body>
+<div id="game">
+ <canvas id="view" aria-label="雙人分割畫面射擊遊戲"></canvas><div id="divider"></div>
+ <div class="hud left"><div class="playerline"><span class="tag">PLAYER 01</span><div class="health"><i id="hp0"></i></div></div><div class="stats"><span>HP <b id="hpv0">100</b></span><span>AMMO <b id="ammo0">12</b></span><span>KD <b id="kd0">0</b></span></div></div>
+ <div class="hud right"><div class="playerline"><div class="health"><i id="hp1"></i></div><span class="tag">PLAYER 02</span></div><div class="stats"><span>KD <b id="kd1">0</b></span><span>AMMO <b id="ammo1">12</b></span><span>HP <b id="hpv1">100</b></span></div></div>
+ <div class="center-top"><div class="brand">CLASSROOM DUEL</div><div class="timer" id="timer">03:00</div><div class="sub">LOCAL SPLIT-SCREEN · FIRST TO DOMINATE</div></div>
+ <div class="crosshair" id="cross0"></div><div class="crosshair r" id="cross1"></div>
+ <div class="joy left" id="joy0"><div class="knob" id="knob0"></div></div><div class="joy right" id="joy1"><div class="knob" id="knob1"></div></div>
+ <div class="aimhint left">DRAG TO AIM · TAP TO FIRE</div><div class="aimhint right">DRAG TO AIM · TAP TO FIRE</div>
+ <section id="start"><div class="modal"><div class="eyebrow">LOCAL MULTIPLAYER · 2 PLAYERS</div><h1>CLASSROOM<br>DUEL FPS</h1><p>同一個螢幕，兩名玩家正面交鋒。左右各自操作，無須網路配對。</p><div class="controls"><div class="control"><b>PLAYER 01 · 左半邊</b>左下搖桿移動；其餘區域拖曳瞄準，點擊射擊。</div><div class="control"><b>PLAYER 02 · 右半邊</b>右下搖桿移動；其餘區域拖曳瞄準，點擊射擊。</div></div><button class="primary" id="startBtn">START MATCH</button><p class="note">建議橫向使用。觸控螢幕請兩人各操作一側。</p></div></section>
+ <section id="end"><div class="modal"><div class="eyebrow">MATCH COMPLETE</div><h1 id="endTitle">PLAYER 01 WINS</h1><div class="endscore" id="endScore">0 — 0</div><p id="endText">Good match.</p><button class="primary" id="againBtn">PLAY AGAIN</button></div></section>
+</div>
+<script>
+const canvas = document.querySelector('#view');
+const gl = canvas.getContext('webgl', { antialias: false, alpha: false, depth: true, powerPreference: 'low-power' });
+const startLayer = document.querySelector('#start');
+const endLayer = document.querySelector('#end');
+const timerEl = document.querySelector('#timer');
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const TAU = Math.PI * 2;
+
+if (!gl) {
+  document.querySelector('#start .modal p').textContent = '這台裝置未能啟用 WebGL。請使用較新的 Safari 或 Chrome，並確認瀏覽器允許硬體加速。';
+  document.querySelector('#startBtn').disabled = true;
+  document.querySelector('#startBtn').textContent = 'WEBGL NOT AVAILABLE';
+  throw new Error('WebGL unavailable');
+}
+
+const vertexShader = `attribute vec3 aPosition; attribute vec3 aNormal; attribute vec4 aColor; uniform mat4 uVP; varying float vLight; varying vec4 vColor; void main(){ vLight=0.48+0.52*max(dot(normalize(aNormal),normalize(vec3(-0.4,0.9,0.35))),0.0); vColor=aColor; gl_Position=uVP*vec4(aPosition,1.0); }`;
+const fragmentShader = `precision mediump float; uniform vec4 uColor; varying float vLight; varying vec4 vColor; void main(){ gl_FragColor=vec4(vColor.rgb*vLight,vColor.a); }`;
+function compile(type, source) { const shader=gl.createShader(type);gl.shaderSource(shader,source);gl.compileShader(shader);if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(shader));return shader; }
+const program=gl.createProgram();gl.attachShader(program,compile(gl.VERTEX_SHADER,vertexShader));gl.attachShader(program,compile(gl.FRAGMENT_SHADER,fragmentShader));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program));gl.useProgram(program);
+const loc={pos:gl.getAttribLocation(program,'aPosition'),normal:gl.getAttribLocation(program,'aNormal'),color:gl.getAttribLocation(program,'aColor'),vp:gl.getUniformLocation(program,'uVP')};
+const faces=[
+[[-1,-1,1],[1,-1,1],[1,1,1],[-1,-1,1],[1,1,1],[-1,1,1],[0,0,1]],
+[[1,-1,-1],[-1,-1,-1],[-1,1,-1],[1,-1,-1],[-1,1,-1],[1,1,-1],[0,0,-1]],
+[[-1,-1,-1],[-1,-1,1],[-1,1,1],[-1,-1,-1],[-1,1,1],[-1,1,-1],[-1,0,0]],
+[[1,-1,1],[1,-1,-1],[1,1,-1],[1,-1,1],[1,1,-1],[1,1,1],[1,0,0]],
+[[-1,1,1],[1,1,1],[1,1,-1],[-1,1,1],[1,1,-1],[-1,1,-1],[0,1,0]],
+[[-1,-1,-1],[1,-1,-1],[1,-1,1],[-1,-1,-1],[1,-1,1],[-1,-1,1],[0,-1,0]]];
+const cubeData=[];for(const f of faces)for(let i=0;i<6;i++)cubeData.push(...f[i],...f[6]);
+function makeBatch(boxes){const out=new Float32Array(boxes.length*36*10);let k=0;for(const b of boxes){const [x,y,z,sx,sy,sz,c]=b;for(let i=0;i<cubeData.length;i+=6){out[k++]=x+cubeData[i]*sx;out[k++]=y+cubeData[i+1]*sy;out[k++]=z+cubeData[i+2]*sz;out[k++]=cubeData[i+3];out[k++]=cubeData[i+4];out[k++]=cubeData[i+5];out[k++]=c[0];out[k++]=c[1];out[k++]=c[2];out[k++]=c[3];}}return out;}
+const staticBuffer=gl.createBuffer(),dynamicBuffer=gl.createBuffer();
+function bindBatch(buffer,data){gl.bindBuffer(gl.ARRAY_BUFFER,buffer);if(buffer!==staticBuffer)gl.bufferData(gl.ARRAY_BUFFER,data,gl.DYNAMIC_DRAW);const stride=40;gl.enableVertexAttribArray(loc.pos);gl.vertexAttribPointer(loc.pos,3,gl.FLOAT,false,stride,0);gl.enableVertexAttribArray(loc.normal);gl.vertexAttribPointer(loc.normal,3,gl.FLOAT,false,stride,12);gl.enableVertexAttribArray(loc.color);gl.vertexAttribPointer(loc.color,4,gl.FLOAT,false,stride,24);gl.drawArrays(gl.TRIANGLES,0,data.length/10);}
+function perspective(fovy,aspect,near,far){const f=1/Math.tan(fovy/2),nf=1/(near-far),o=new Float32Array(16);o[0]=f/aspect;o[5]=f;o[10]=(far+near)*nf;o[11]=-1;o[14]=2*far*near*nf;return o;}
+function lookAt(eye,center,up){let zx=eye[0]-center[0],zy=eye[1]-center[1],zz=eye[2]-center[2];let n=Math.hypot(zx,zy,zz)||1;zx/=n;zy/=n;zz/=n;let xx=up[1]*zz-up[2]*zy,xy=up[2]*zx-up[0]*zz,xz=up[0]*zy-up[1]*zx;n=Math.hypot(xx,xy,xz)||1;xx/=n;xy/=n;xz/=n;const yx=zy*xz-zz*xy,yy=zz*xx-zx*xz,yz=zx*xy-zy*xx;return new Float32Array([xx,yx,zx,0,xy,yy,zy,0,xz,yz,zz,0,-(xx*eye[0]+xy*eye[1]+xz*eye[2]),-(yx*eye[0]+yy*eye[1]+yz*eye[2]),-(zx*eye[0]+zy*eye[1]+zz*eye[2]),1]);}
+function matMul(a,b){const o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o;}
+
+const MAP = [
+'################',
+'#..............#',
+'#..##.....##...#',
+'#..............#',
+'#....#....#....#',
+'#....#....#....#',
+'#..............#',
+'#..##......##..#',
+'#..##......##..#',
+'#..............#',
+'#....#....#....#',
+'#....#....#....#',
+'#..............#',
+'#...##.....##..#',
+'#..............#',
+'################'
+];
+const walls=[];
+for(let z=0;z<MAP.length;z++)for(let x=0;x<MAP[z].length;x++)if(MAP[z][x]==='#')walls.push([x+.5,1,z+.5,0.5,1,0.5]);
+const arena=[];
+function addBox(x,y,z,sx,sy,sz,c){arena.push([x,y,z,sx,sy,sz,c]);}
+addBox(8,-.16,8,8,.16,8,[.12,.17,.23,1]);
+for(const [x,z] of [[2.5,2.5],[13.5,2.5],[2.5,13.5],[13.5,13.5]]) addBox(x,.05,z,.8,.05,.8,[.12,.2,.27,1]);
+
+const staticBoxes=[...arena,...walls.map(b=>[...b,[.22,.28,.34,1]])];
+for(const [x0,z0] of [[4.5,7.5],[11.5,7.5],[7.5,4.5],[7.5,11.5]])staticBoxes.push([x0,.025,z0,.65,.025,.035,[.13,.31,.36,1]]);
+const staticGeometry=makeBatch(staticBoxes);gl.bindBuffer(gl.ARRAY_BUFFER,staticBuffer);gl.bufferData(gl.ARRAY_BUFFER,staticGeometry,gl.STATIC_DRAW);
+
+const players=[];
+function freshPlayer(i){return {x:i===0?3.5:12.5,z:3.5,yaw:i===0?Math.PI/2:-Math.PI/2,pitch:0,hp:100,ammo:12,kills:0,deaths:0,cool:0,reload:0,respawn:0,move:{x:0,y:0},aimPointer:null,joyPointer:null,lastShot:0};}
+function resetMatch(){players[0]=freshPlayer(0);players[1]=freshPlayer(1);remaining=180;running=true;lastFrame=performance.now();startLayer.style.display='none';endLayer.style.display='none';updateHud();}
+let running=false,remaining=180,lastFrame=0,lastHud=0;
+const keys=new Set();
+window.addEventListener('keydown',e=>{keys.add(e.code);if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();});
+window.addEventListener('keyup',e=>keys.delete(e.code));
+
+function resize(){const dpr=Math.min(window.devicePixelRatio||1,1.15);const w=Math.max(1,Math.floor(innerWidth*dpr)),h=Math.max(1,Math.floor(innerHeight*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}gl.viewport(0,0,w,h);}
+window.addEventListener('resize',resize);window.addEventListener('orientationchange',()=>setTimeout(resize,200));resize();
+
+function blocked(x,z){if(x<1.1||z<1.1||x>14.9||z>14.9)return true;const gx=Math.floor(x),gz=Math.floor(z);return MAP[gz]?.[gx]==='#';}
+function movePlayer(p,dx,dz){const r=.23;const nx=p.x+dx,nz=p.z+dz;if(!blocked(nx+r*Math.sign(dx),p.z)&&!blocked(nx-r*Math.sign(dx),p.z))p.x=nx;if(!blocked(p.x,nz+r*Math.sign(dz))&&!blocked(p.x,nz-r*Math.sign(dz)))p.z=nz;}
+function wrapAngle(a){while(a>Math.PI)a-=TAU;while(a<-Math.PI)a+=TAU;return a;}
+function canSee(p,target){const dx=target.x-p.x,dz=target.z-p.z,dist=Math.hypot(dx,dz);const steps=Math.ceil(dist*8);for(let i=1;i<steps;i++){const t=i/steps;if(blocked(p.x+dx*t,p.z+dz*t))return false;}return true;}
+function shoot(i,now){const p=players[i],t=players[1-i];if(!running||p.respawn>0||p.cool>0||p.reload>0||p.ammo<=0)return;p.cool=.24;p.ammo--;p.lastShot=now;const dx=t.x-p.x,dz=t.z-p.z,dist=Math.hypot(dx,dz);const targetYaw=Math.atan2(dx,dz),yawErr=Math.abs(wrapAngle(targetYaw-p.yaw));const targetPitch=Math.atan2(.15,Math.max(.1,dist))-p.pitch;const hit=dist<13&&yawErr<.12&&Math.abs(targetPitch)<.24&&t.respawn<=0&&canSee(p,t);if(hit){t.hp=Math.max(0,t.hp-25);if(t.hp===0){p.kills++;t.deaths++;t.respawn=1.35;}}if(p.ammo===0)p.reload=.9;updateHud();}
+function updatePlayer(p,i,dt,now){p.cool=Math.max(0,p.cool-dt);p.reload=Math.max(0,p.reload-dt);if(p.reload===0&&p.ammo===0)p.ammo=12;if(p.respawn>0){p.respawn-=dt;if(p.respawn<=0){p.x=i===0?3.5:12.5;p.z=3.5;p.hp=100;p.ammo=12;p.yaw=i===0?Math.PI/2:-Math.PI/2;p.pitch=0;}return;}
+ let mx=p.move.x,my=p.move.y;
+ if(i===0){mx+=(keys.has('KeyD')?1:0)-(keys.has('KeyA')?1:0);my+=(keys.has('KeyW')?1:0)-(keys.has('KeyS')?1:0);}
+ else{mx+=(keys.has('ArrowRight')?1:0)-(keys.has('ArrowLeft')?1:0);my+=(keys.has('ArrowUp')?1:0)-(keys.has('ArrowDown')?1:0);}
+ const mag=Math.hypot(mx,my);if(mag>1){mx/=mag;my/=mag;}const speed=3.5*dt;const fx=Math.sin(p.yaw),fz=Math.cos(p.yaw),rx=Math.cos(p.yaw),rz=-Math.sin(p.yaw);movePlayer(p,(fx*my+rx*mx)*speed,(fz*my+rz*mx)*speed);
+}
+
+function renderView(i){const p=players[i],w=Math.floor(canvas.width/2),h=canvas.height,x=i===0?0:w;gl.viewport(x,0,w,h);gl.scissor(x,0,w,h);gl.clearColor(i===0?.035:.045,.065,.085,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);const dir=[Math.sin(p.yaw)*Math.cos(p.pitch),Math.sin(p.pitch),Math.cos(p.yaw)*Math.cos(p.pitch)];const eye=[p.x,1.48,p.z],center=[eye[0]+dir[0],eye[1]+dir[1],eye[2]+dir[2]];const vp=matMul(perspective(1.18,w/h,.08,45),lookAt(eye,center,[0,1,0]));gl.uniformMatrix4fv(loc.vp,false,vp);bindBatch(staticBuffer,staticGeometry);
+ const boxes=[];for(let j=0;j<2;j++){const t=players[j];if(t.respawn>0)continue;const color=j===0?[.15,.72,.86,1]:[.9,.43,.16,1],dark=j===0?[.06,.25,.32,1]:[.35,.16,.07,1];boxes.push([t.x,.78,t.z,.22,.52,.2,color],[t.x,1.42,t.z,.2,.2,.2,[.17,.2,.24,1]],[t.x,.92,t.z,.245,.08,.225,dark]);}
+ const right=[Math.cos(p.yaw),0,-Math.sin(p.yaw)],forward=[Math.sin(p.yaw),0,Math.cos(p.yaw)],wx=p.x+right[0]*.32+forward[0]*.48,wz=p.z+right[2]*.32+forward[2]*.48;boxes.push([wx,.98,wz,.11,.12,.34,i===0?[.12,.23,.28,1]:[.28,.18,.12,1]]);bindBatch(dynamicBuffer,makeBatch(boxes));}
+
+function frame(now){requestAnimationFrame(frame);resize();if(running){const dt=Math.min(.04,(now-lastFrame)/1000||0);lastFrame=now;remaining=Math.max(0,remaining-dt);updatePlayer(players[0],0,dt,now);updatePlayer(players[1],1,dt,now);if(remaining===0)finishMatch();if(now-lastHud>100){updateHud();lastHud=now;}}else lastFrame=now;
+ gl.enable(gl.SCISSOR_TEST);gl.enable(gl.DEPTH_TEST);gl.clearDepth(1);renderView(0);renderView(1);gl.disable(gl.SCISSOR_TEST);
+}
+function updateHud(){for(let i=0;i<2;i++){const p=players[i];if(!p)continue;document.querySelector(`#hp${i}`).style.width=`${p.hp}%`;document.querySelector(`#hpv${i}`).textContent=String(p.hp);document.querySelector(`#ammo${i}`).textContent=p.reload>0?'RLD':String(p.ammo);document.querySelector(`#kd${i}`).textContent=`${p.kills}/${p.deaths}`;document.querySelector(`#hp${i}`).style.opacity=p.respawn>0?'.25':'1';}const s=Math.ceil(remaining);timerEl.textContent=`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;}
+function finishMatch(){running=false;const a=players[0].kills,b=players[1].kills;const title=a===b?'DRAW':a>b?'PLAYER 01 WINS':'PLAYER 02 WINS';document.querySelector('#endTitle').textContent=title;document.querySelector('#endScore').textContent=`${a} — ${b}`;document.querySelector('#endText').textContent='擊殺數較高的玩家獲勝。';endLayer.style.display='grid';}
+
+function setJoystick(i,dx,dy){const joy=document.querySelector(`#joy${i}`),knob=document.querySelector(`#knob${i}`),rect=joy.getBoundingClientRect(),radius=Math.max(12,rect.width*.34);const x=clamp(dx,-radius,radius),y=clamp(dy,-radius,radius);knob.style.left=`calc(50% + ${x}px)`;knob.style.top=`calc(50% + ${y}px)`;players[i].move={x:x/radius,y:-y/radius};}
+function updateJoyFromPointer(i,e){const joy=document.querySelector(`#joy${i}`),r=joy.getBoundingClientRect();setJoystick(i,e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2));}
+function endJoystick(i){players[i].joyPointer=null;players[i].move={x:0,y:0};const knob=document.querySelector(`#knob${i}`);knob.style.left='50%';knob.style.top='50%';}
+for(let i=0;i<2;i++){
+ const joy=document.querySelector(`#joy${i}`);
+ joy.addEventListener('pointerdown',e=>{if(!running)return;e.preventDefault();e.stopPropagation();players[i].joyPointer=e.pointerId;try{joy.setPointerCapture(e.pointerId);}catch(_){}updateJoyFromPointer(i,e);});
+ window.addEventListener('pointermove',e=>{if(players[i].joyPointer===e.pointerId){e.preventDefault();updateJoyFromPointer(i,e);}}, {passive:false});
+ window.addEventListener('pointerup',e=>{if(players[i].joyPointer===e.pointerId)endJoystick(i);});
+ window.addEventListener('pointercancel',e=>{if(players[i].joyPointer===e.pointerId)endJoystick(i);});
+}
+const aimPointers=new Map();
+canvas.addEventListener('pointerdown',e=>{if(!running)return;const i=e.clientX<innerWidth/2?0:1,p=players[i];if(p.aimPointer!==null)return;e.preventDefault();canvas.setPointerCapture(e.pointerId);p.aimPointer=e.pointerId;aimPointers.set(e.pointerId,{i,x:e.clientX,y:e.clientY,moved:0,lastX:e.clientX,lastY:e.clientY});});
+canvas.addEventListener('pointermove',e=>{const a=aimPointers.get(e.pointerId);if(!a)return;const p=players[a.i],dx=e.clientX-a.lastX,dy=e.clientY-a.lastY;a.moved+=Math.hypot(dx,dy);a.lastX=e.clientX;a.lastY=e.clientY;p.yaw=wrapAngle(p.yaw+dx*.006);p.pitch=clamp(p.pitch-dy*.005,-.48,.48);});
+function endAim(e){const a=aimPointers.get(e.pointerId);if(!a)return;const p=players[a.i];p.aimPointer=null;aimPointers.delete(e.pointerId);if(a.moved<8)shoot(a.i,performance.now());}
+canvas.addEventListener('pointerup',endAim);canvas.addEventListener('pointercancel',endAim);canvas.addEventListener('contextmenu',e=>e.preventDefault());
+
+document.querySelector('#startBtn').addEventListener('click',resetMatch);document.querySelector('#againBtn').addEventListener('click',resetMatch);
+players[0]=freshPlayer(0);players[1]=freshPlayer(1);updateHud();requestAnimationFrame(frame);
+
+</script>
+</body></html>
